@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎲 Dice Roller Game</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(to right, #74ebd5, #9face6);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .dice {
+      font-size: 100px;
+      margin: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎲 Dice Roller</h1>
+  <div class="dice" id="dice">⚀</div>
+  <button onclick="rollDice()">Roll Dice</button>
+  <p id="result"></p>
+
+  <script>
+    function rollDice() {
+      const diceFaces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+      const randomIndex = Math.floor(Math.random() * 6);
+      document.getElementById("dice").textContent = diceFaces[randomIndex];
+      document.getElementById("result").textContent = "You rolled: " + (randomIndex + 1);
+    }
+  </script>
+</body>
+</html>
